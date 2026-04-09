@@ -104,3 +104,35 @@
 
 ### Current status
 - 2/8 tasks passing
+
+## Session 4 — Task 3 Completed
+
+### What was done
+- Installed `next-auth@beta` and `zod` for the credentials-based auth flow
+- Added password hashing and verification helpers using Node's `scrypt`
+- Added Auth.js configuration in `auth.ts` with a credentials provider, JWT sessions, and session callbacks that expose the signed-in user id
+- Added `POST /api/register` for validated user creation backed by Prisma
+- Added the Auth.js route handler and a protected `/todos` page that resolves the session on the server and offers sign-out
+- Added `AUTH_SECRET` to `.env.example` so the auth flow is reproducible on a fresh checkout
+
+### Testing
+- Ran `npm run lint`
+- Ran `npm test`
+- Ran `npm run build`
+- Ran `./init.sh`
+- Verified anonymous `GET /todos` redirected to `http://localhost:3000/api/auth/signin?callbackUrl=%2Ftodos`
+- Created a new user through `POST /api/register`
+- Fetched the built-in Auth.js credentials page, submitted the credentials form with the CSRF token, and verified the response redirected to `/todos`
+- Requested `/todos` with the returned session cookie and verified the protected page rendered the signed-in email
+- Posted to the sign-out flow and verified the session cookie was cleared and `/todos` redirected back to sign-in
+
+### Issues encountered
+- The Auth.js docs currently target the `next-auth@beta` package line, so the setup needed to follow the v5-style exports and server actions API
+- Cookie domains were simplest to verify by using `localhost` consistently for the auth flow because the built-in Auth.js pages point form actions at `http://localhost:3000`
+
+### Notes for next session
+- Start Task 4 by replacing the built-in Auth.js pages with custom sign-up and sign-in screens that call the Task 3 backend flows
+- Keep the built-in `/api/auth` routes and `POST /api/register`; Task 4 should layer UI on top rather than replacing the server behavior
+
+### Current status
+- 3/8 tasks passing

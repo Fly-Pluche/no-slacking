@@ -48,7 +48,7 @@
         "Protect authenticated application routes so unauthenticated requests are redirected away from the todo dashboard.",
         "Verify a newly created user can authenticate successfully and an anonymous user cannot access protected pages."
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": 4,
