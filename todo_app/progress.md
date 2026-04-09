@@ -229,3 +229,28 @@
 
 ### Current status
 - 6/8 tasks passing
+
+## Session 8 — Task 7 Completed
+
+### What was done
+- Added focused Vitest coverage for credential validation, password hashing, user registration behavior, and todo service logic
+- Added a Playwright smoke test that signs in through the custom auth UI and completes a minimal todo lifecycle in the dashboard
+- Added a dedicated Playwright runner script that migrates an isolated SQLite database, starts the built app on a test-only port, runs the smoke suite, and shuts the server down cleanly
+- Updated npm scripts so `npm test` now runs both the unit/integration layer and the browser smoke layer
+
+### Testing
+- Ran `npm run test:unit`
+- Ran `npm run test:e2e`
+- Ran `npm test`
+- Verified `npm test` completed successfully with 11 Vitest assertions and 1 passing Playwright smoke test
+
+### Issues encountered
+- Vitest initially collected the Playwright spec because the default glob was too broad, so `e2e/**` had to be excluded from the Vitest config
+- Playwright's built-in `webServer` flow was unreliable alongside the long-running local dev server, so the repo now uses an explicit Node-based harness that runs `next start` on an isolated port for deterministic smoke tests
+
+### Notes for next session
+- Start Task 8 by polishing the README, local workflow documentation, and final regression path now that the app, auth flow, dashboard, and test suite are all in place
+- Keep the Playwright harness isolated on `playwright.db` and port `3300`; it is already stable and should not be folded into the regular `init.sh` path
+
+### Current status
+- 7/8 tasks passing

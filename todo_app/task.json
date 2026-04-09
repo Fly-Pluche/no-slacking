@@ -96,7 +96,7 @@
         "Run `npm test` and verify the configured automated test suite passes.",
         "Run `npm run lint && npm run build` and verify both commands still succeed."
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": 8,

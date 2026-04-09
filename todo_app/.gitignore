@@ -39,8 +39,12 @@ yarn-error.log*
 /generated/
 /dev.db
 /dev.db-journal
+/playwright.db
+/playwright.db-journal
 /prisma/*.db
 /prisma/*.db-journal
+/playwright-report/
+/test-results/
 
 # vercel
 .vercel
