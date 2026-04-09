@@ -43,6 +43,13 @@ app_ready() {
   curl -fsS --max-time 2 "http://127.0.0.1:$PORT" >/dev/null 2>&1
 }
 
+print_access_urls() {
+  echo "App ready at http://127.0.0.1:$PORT"
+  echo "Register: http://127.0.0.1:$PORT/register"
+  echo "Login:    http://127.0.0.1:$PORT/login"
+  echo "Todos:    http://127.0.0.1:$PORT/todos"
+}
+
 managed_session_exists() {
   local screen_list
   screen_list=$(screen -list 2>/dev/null || true)
@@ -77,7 +84,7 @@ listeners_belong_to_project() {
 wait_for_ready() {
   for _ in $(seq 1 "$READY_TIMEOUT_SECONDS"); do
     if app_ready; then
-      echo "App ready at http://127.0.0.1:$PORT"
+      print_access_urls
       return 0
     fi
     sleep 1
@@ -132,6 +139,7 @@ stop_stale_listener() {
 if managed_session_exists; then
   if app_ready; then
     echo "Dev server already running in screen session $SESSION_NAME"
+    print_access_urls
     exit 0
   fi
 
@@ -149,6 +157,7 @@ fi
 if port_in_use; then
   if app_ready; then
     echo "Port $PORT already serves the app. Reusing the existing listener."
+    print_access_urls
     exit 0
   fi
 

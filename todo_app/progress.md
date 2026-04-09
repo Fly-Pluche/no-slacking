@@ -254,3 +254,25 @@
 
 ### Current status
 - 7/8 tasks passing
+
+## Session 9 — Task 8 Completed
+
+### What was done
+- Rewrote the local README so it now documents the actual app, stack, commands, database workflow, and test harness instead of the default `create-next-app` template
+- Polished `init.sh` so it always prints the local landing, register, login, and dashboard URLs clearly, even when it reuses the existing dev server
+- Verified the final release regression path in the browser against the finished auth and todo experience
+
+### Testing
+- Ran `./init.sh` and verified it printed the access URLs for `/`, `/register`, `/login`, and `/todos`
+- Ran `npm test` successfully after the automated coverage task was in place
+- Used `agent-browser` with a fresh account to sign in on `/login`, create a todo on `/todos`, mark it complete, and sign out back to `/`
+
+### Issues encountered
+- None
+
+### Notes for next session
+- The backlog is empty and `task.json` now reflects all tasks as passing
+- If future work resumes, start from `README.md`, `progress.md`, and `task.json`, then treat the next change as a new planning or repair task instead of mutating the completed backlog
+
+### Current status
+- 8/8 tasks passing

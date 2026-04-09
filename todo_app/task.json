@@ -108,7 +108,7 @@
         "Run the final regression path in a browser covering sign-in, todo create, todo complete, and sign-out.",
         "Verify the directory is left in a clean state with all approved tasks marked accurately."
       ],
-      "passes": false
+      "passes": true
     }
   ]
 }
