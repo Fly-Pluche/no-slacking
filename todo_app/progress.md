@@ -198,3 +198,34 @@
 
 ### Current status
 - 5/8 tasks passing
+
+## Session 7 — Task 6 Completed
+
+### What was done
+- Replaced the placeholder protected page with a real authenticated dashboard shell that fetches the signed-in user's todos on the server
+- Added a client-side todo workspace with create, inline edit, complete/reopen, delete, filter, and empty-state behavior backed by the `/api/todos` routes
+- Preserved the existing visual direction from the landing and auth pages while making the dashboard responsive and task-focused
+- Kept the sign-out control in the authenticated header and surfaced status messaging for create and update actions
+
+### Testing
+- Ran `npm run lint`
+- Ran `npm test`
+- Ran `npm run build`
+- Ran `./init.sh`
+- Used `agent-browser` to create a fresh account, sign in, and land on `/todos`
+- Used `agent-browser` to create a todo through the dashboard composer and verified the counts changed to `All 1`, `Active 1`, `Completed 0`
+- Used `agent-browser` to edit the todo inline and verified the updated title/description rendered
+- Used `agent-browser` to mark the todo complete and verified the counts changed to `All 1`, `Active 0`, `Completed 1`
+- Used `agent-browser` to switch to the completed filter and verify the completed item stayed visible
+- Used `agent-browser` to delete the todo and verified the dashboard returned to the empty state with `All 0`, `Active 0`, `Completed 0`
+
+### Issues encountered
+- The browser automation output for App Router pages includes React Server Components transport text, so the browser checks relied on URLs, interactive snapshots, and targeted visible phrases instead of raw page text alone
+- After the auth UI task, the cleanest browser verification path for dashboard work was a fresh account in a fresh browser session so no previous state polluted the counts or filters
+
+### Notes for next session
+- Start Task 7 by adding automated coverage for the auth and todo flows, including at least one browser-level smoke test
+- Preserve the current `/todos` interaction model while adding tests; if any adjustments are needed for test stability, keep them minimal and behaviorally neutral
+
+### Current status
+- 6/8 tasks passing

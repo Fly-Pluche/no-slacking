@@ -84,7 +84,7 @@
         "Add empty-state and basic responsive behavior so the dashboard works on common desktop and mobile widths.",
         "Verify the todo dashboard flow in a browser from sign-in through CRUD interactions."
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": 7,
