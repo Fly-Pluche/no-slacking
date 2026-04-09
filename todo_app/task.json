@@ -72,7 +72,7 @@
         "Enforce ownership checks so one user cannot read or mutate another user's todos.",
         "Verify the CRUD logic works against the database and unauthorized access is rejected."
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": 6,

@@ -168,3 +168,33 @@
 
 ### Current status
 - 4/8 tasks passing
+
+## Session 6 — Task 5 Completed
+
+### What was done
+- Added authenticated todo route handlers at `GET/POST /api/todos` and `PATCH/DELETE /api/todos/[todoId]`
+- Added shared todo validation schemas for create, update, and filter parameters
+- Added a server-side todo service layer with newest-first listing, create, update, delete, and ownership-aware lookups
+- Ensured unauthorized requests return `401` and cross-user access attempts resolve as `404` instead of leaking ownership information
+
+### Testing
+- Ran `npm run lint`
+- Ran `npm test`
+- Ran `npm run build`
+- Ran `./init.sh`
+- Registered two users and established two independent authenticated sessions
+- Verified anonymous `GET /api/todos` returned `401`
+- Verified invalid todo creation with an empty title returned `400`
+- Verified user A could create a todo, list it, update its title/description/completed state, filter it through `?filter=completed`, and delete it
+- Verified user B received `404` when attempting to patch user A's todo
+
+### Issues encountered
+- The custom `/login` page made curl-based session setup less direct than the earlier built-in Auth.js page, so authenticated API verification reused browser-exported session cookies from clean `agent-browser` sessions
+- A contaminated browser session initially made the cross-user check look like an authorization bug until the second session state was fully cleared and re-created
+
+### Notes for next session
+- Start Task 6 by building the authenticated dashboard UI on top of the new `/api/todos` endpoints
+- Reuse the server route handlers from this task instead of bypassing them with duplicated mutation logic in the UI
+
+### Current status
+- 5/8 tasks passing
