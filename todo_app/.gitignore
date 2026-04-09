@@ -33,6 +33,14 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# local database and generated Prisma client
+/generated/
+/dev.db
+/dev.db-journal
+/prisma/*.db
+/prisma/*.db-journal
 
 # vercel
 .vercel
@@ -40,3 +48,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/app/generated/prisma

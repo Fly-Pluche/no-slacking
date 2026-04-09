@@ -74,3 +74,33 @@
 
 ### Current status
 - 1/8 tasks passing
+
+## Session 3 — Task 2 Completed
+
+### What was done
+- Installed Prisma 7, the better-sqlite3 adapter, dotenv, and the SQLite type definitions needed for the database layer
+- Added `prisma/schema.prisma` with `User` and `Todo` models, the user-to-todo relation, and supporting indexes
+- Added `prisma.config.ts`, Prisma npm scripts, a tracked `.env.example`, and `lib/db.ts` with a reusable Prisma client singleton backed by the SQLite adapter
+- Updated `init.sh` so a fresh checkout can generate the Prisma client and apply local migrations automatically
+- Created and applied the first migration for the approved schema
+
+### Testing
+- Ran `npm run db:migrate -- --name init`
+- Ran `npm run db:generate`
+- Verified the SQLite database file was created locally at `dev.db`
+- Verified the generated Prisma client was emitted under `generated/prisma`
+- Ran `npm run lint`
+- Ran `npm test`
+- Ran `npm run build`
+- Ran `./init.sh` and verified it generated the client, checked migrations, and left the dev server healthy
+
+### Issues encountered
+- Prisma 7's default init flow differs from older Prisma setups and requires a config file plus a driver adapter for SQLite
+- The initial ignore rules expected the SQLite file under `prisma/`, but Prisma created `dev.db` at the project root with the current config
+
+### Notes for next session
+- Start Task 3 by implementing user registration, credential login, and session guards on top of the new Prisma data layer
+- Reuse `lib/db.ts` rather than creating ad hoc Prisma clients inside route handlers or server actions
+
+### Current status
+- 2/8 tasks passing

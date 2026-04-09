@@ -24,6 +24,21 @@ if [ ! -x "./node_modules/.bin/next" ]; then
   exit 1
 fi
 
+if [ -f ".env.example" ] && [ ! -f ".env" ]; then
+  cp ".env.example" ".env"
+  echo "Created .env from .env.example"
+fi
+
+if [ -f "prisma.config.ts" ]; then
+  echo "Generating Prisma client..."
+  npm run db:generate
+
+  if [ -d "prisma/migrations" ] && find "prisma/migrations" -mindepth 1 -maxdepth 1 -type d | grep -q .; then
+    echo "Applying Prisma migrations..."
+    npm run db:deploy
+  fi
+fi
+
 app_ready() {
   curl -fsS --max-time 2 "http://127.0.0.1:$PORT" >/dev/null 2>&1
 }
