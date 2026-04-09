@@ -8,9 +8,9 @@
   },
   "execution": {
     "bare_approval_starts_execution": true,
-    "default_mode_after_approval": "checkpoint",
-    "default_tasks_per_run": 1,
-    "default_max_runs_after_approval": 1,
+    "default_mode_after_approval": "continuous-batch",
+    "default_tasks_per_run": 50,
+    "default_max_runs_after_approval": 8,
     "default_delay_seconds": 3
   },
   "tasks": [

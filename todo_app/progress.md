@@ -47,3 +47,30 @@
 
 ### Current status
 - 1/8 tasks passing
+
+## Session 2 — Task 1 Regression Repaired
+
+### What was done
+- Repaired the working tree after the committed Task 1 scaffold had been deleted from this directory
+- Fixed `init.sh` so it validates readiness, tears down only stale managed listeners, and does not hang behind a dead `screen` session
+- Updated `task.json.execution` so future bare approvals use `continuous-batch` instead of incorrectly stopping after one task
+
+### Testing
+- Ran `npm install`
+- Ran `npm run lint`
+- Ran `npm test`
+- Ran `npm run build`
+- Ran `./init.sh` and verified it restarted the app cleanly at `http://127.0.0.1:3000`
+- Ran `./init.sh` again and verified it reused the active `screen` session without starting a duplicate process
+- Ran `curl -fsS http://127.0.0.1:3000` and confirmed the scaffolded landing page rendered
+
+### Issues encountered
+- A stale `next-server` process from `/Users/edy/.Trash/todo_app` was still holding port `3000` after its original `screen` session disappeared
+- The previous `init.sh` implementation treated any matching `screen` session as healthy, which masked the stale-process failure mode
+
+### Notes for next session
+- Start Task 2 by adding Prisma, the SQLite schema, and the first migration
+- Keep using the Task 1 regression path (`npm run lint`, `npm run build`, `./init.sh`) before each new task
+
+### Current status
+- 1/8 tasks passing
