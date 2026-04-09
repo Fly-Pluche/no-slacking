@@ -1,0 +1,114 @@
+{
+  "project": "Todo App",
+  "spec": "A self-contained full-stack todo application in this directory with email/password authentication, protected routes, and user-scoped todo CRUD built with Next.js, Prisma, and SQLite.",
+  "approval": {
+    "status": "approved",
+    "approved_by": "user",
+    "approved_at": "2026-04-09T21:23:56+0800"
+  },
+  "execution": {
+    "bare_approval_starts_execution": true,
+    "default_mode_after_approval": "checkpoint",
+    "default_tasks_per_run": 1,
+    "default_max_runs_after_approval": 1,
+    "default_delay_seconds": 3
+  },
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Scaffold the Next.js todo application",
+      "description": "Create the initial App Router project in this directory with TypeScript, Tailwind, linting, test hooks, and bootstrap wiring so later tasks have a stable base.",
+      "steps": [
+        "Create the application in this directory with a standard npm-based Next.js structure and checked-in config files.",
+        "Run `npm run lint` and verify it exits successfully.",
+        "Run `npm run build` and verify the production build succeeds.",
+        "Run `./init.sh` and verify it installs dependencies and starts the todo app dev server without duplicate-process issues."
+      ],
+      "passes": true
+    },
+    {
+      "id": 2,
+      "title": "Add the Prisma schema and local database workflow",
+      "description": "Introduce the relational data layer for users and todos so auth and application state have persistent storage.",
+      "steps": [
+        "Add Prisma configuration, the initial SQLite-backed schema, and generated client usage.",
+        "Create a migration that defines User and Todo tables with the required constraints and relations.",
+        "Run the Prisma migration workflow locally and verify the database file and client generation succeed.",
+        "Run `npm run build` and verify the app still compiles with the new database layer."
+      ],
+      "passes": false
+    },
+    {
+      "id": 3,
+      "title": "Implement credential authentication and session guards",
+      "description": "Add the backend auth flow, password hashing, and route protection needed to separate anonymous traffic from authenticated todo usage.",
+      "steps": [
+        "Implement user registration and credential validation backed by the database and hashed passwords.",
+        "Implement sign-in, sign-out, and server-side session lookup using secure cookies.",
+        "Protect authenticated application routes so unauthenticated requests are redirected away from the todo dashboard.",
+        "Verify a newly created user can authenticate successfully and an anonymous user cannot access protected pages."
+      ],
+      "passes": false
+    },
+    {
+      "id": 4,
+      "title": "Build the authentication UI",
+      "description": "Create the sign-up and sign-in screens with validation, error states, and navigation that matches the backend auth flow.",
+      "steps": [
+        "Add sign-up and sign-in pages with labeled form fields and submit handling.",
+        "Display validation and authentication errors in the UI without exposing sensitive backend details.",
+        "Provide a clear sign-out affordance once a user is authenticated.",
+        "Verify the auth pages render correctly in a browser and the full sign-up then sign-in flow works end to end."
+      ],
+      "passes": false
+    },
+    {
+      "id": 5,
+      "title": "Implement user-scoped todo CRUD logic",
+      "description": "Add the server-side queries and mutations that let each authenticated user manage only their own todo items.",
+      "steps": [
+        "Implement create, list, update, toggle-complete, and delete operations for todos.",
+        "Validate todo payloads on the server before mutating the database.",
+        "Enforce ownership checks so one user cannot read or mutate another user's todos.",
+        "Verify the CRUD logic works against the database and unauthorized access is rejected."
+      ],
+      "passes": false
+    },
+    {
+      "id": 6,
+      "title": "Build the authenticated todo dashboard",
+      "description": "Create the protected application UI that exposes the todo CRUD workflow with useful states for real users.",
+      "steps": [
+        "Render the authenticated user's todo list with all, active, and completed filters and newest-first ordering.",
+        "Add UI controls for creating, editing, completing, and deleting todos with visible loading or pending feedback.",
+        "Add empty-state and basic responsive behavior so the dashboard works on common desktop and mobile widths.",
+        "Verify the todo dashboard flow in a browser from sign-in through CRUD interactions."
+      ],
+      "passes": false
+    },
+    {
+      "id": 7,
+      "title": "Add automated coverage for auth and todo flows",
+      "description": "Back the feature set with automated checks so later sessions can detect regressions before taking new tasks.",
+      "steps": [
+        "Add automated tests for the key auth and todo logic paths.",
+        "Add a browser-level smoke test that covers sign-up or sign-in and at least one todo lifecycle.",
+        "Run `npm test` and verify the configured automated test suite passes.",
+        "Run `npm run lint && npm run build` and verify both commands still succeed."
+      ],
+      "passes": false
+    },
+    {
+      "id": 8,
+      "title": "Polish local developer workflow and final verification",
+      "description": "Finish the first release by tightening docs, bootstrap commands, and final regression checks so the directory is ready for handoff.",
+      "steps": [
+        "Document setup, run, test, and database commands in the local README.",
+        "Ensure init.sh is idempotent for the completed stack and prints the local access URL clearly.",
+        "Run the final regression path in a browser covering sign-in, todo create, todo complete, and sign-out.",
+        "Verify the directory is left in a clean state with all approved tasks marked accurately."
+      ],
+      "passes": false
+    }
+  ]
+}

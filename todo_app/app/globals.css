@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+:root {
+  --surface-0: #f4efe7;
+  --surface-1: #fffdfa;
+  --ink-strong: #1e293b;
+  --ink-muted: #52606d;
+  --ink-soft: #7c8a96;
+  --border-soft: rgba(30, 41, 59, 0.12);
+  --accent: #c17c2f;
+}
+
+html {
+  background:
+    radial-gradient(circle at top left, rgba(193, 124, 47, 0.14), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.12), transparent 28%),
+    var(--surface-0);
+}
+
+body {
+  min-height: 100vh;
+  color: var(--ink-strong);
+  background: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
