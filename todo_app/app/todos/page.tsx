@@ -6,7 +6,7 @@ export default async function TodosPage() {
   const session = await auth();
 
   if (!session?.user) {
-    redirect("/api/auth/signin?callbackUrl=%2Ftodos");
+    redirect("/login?redirectTo=%2Ftodos");
   }
 
   return (
@@ -45,9 +45,9 @@ export default async function TodosPage() {
         </div>
 
         <div className="rounded-[1.5rem] border border-dashed border-[var(--border-soft)] bg-[var(--surface-1)] p-6 text-sm leading-6 text-[var(--ink-muted)]">
-          Registration is available through <code className="font-mono">POST /api/register</code>.
-          The built-in Auth.js credentials page currently handles sign-in while
-          the custom auth UI is still pending.
+          Registration is available through the custom <code className="font-mono">/register</code>{" "}
+          page and the underlying <code className="font-mono">POST /api/register</code>{" "}
+          endpoint. Custom credentials sign-in now flows through <code className="font-mono">/login</code>.
         </div>
       </section>
     </main>

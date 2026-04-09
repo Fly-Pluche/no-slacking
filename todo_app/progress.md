@@ -136,3 +136,35 @@
 
 ### Current status
 - 3/8 tasks passing
+
+## Session 5 — Task 4 Completed
+
+### What was done
+- Added custom `/login` and `/register` pages that preserve the existing landing-page visual language instead of relying on the default Auth.js pages
+- Added server actions for sign-in and registration so form submissions stay on the server and return inline validation or auth errors
+- Wired Auth.js to use `/login` as the sign-in page and updated the protected `/todos` route to redirect there when a session is missing
+- Updated the landing page copy and CTAs so the app advertises the live auth flow instead of the old placeholder state
+- Kept the existing sign-out affordance on `/todos` and updated its copy to reflect the new custom auth pages
+
+### Testing
+- Ran `npm run lint`
+- Ran `npm test`
+- Ran `npm run build`
+- Ran `./init.sh`
+- Used `agent-browser` to open `/register` and verify the labeled fields and navigation links rendered correctly
+- Used `agent-browser` to complete the sign-up flow and verify it redirected to `/login?registered=1...`
+- Used `agent-browser` to sign in through the custom `/login` page and verify the browser landed on `/todos`
+- Used `agent-browser` to confirm the protected page exposed a visible `Sign out` button
+- Used `agent-browser` to submit invalid credentials on `/login` and verify the inline `Invalid email or password.` message rendered
+- Used `agent-browser` to submit a too-short password on `/register` and verify the inline `Use at least 8 characters.` validation message rendered
+
+### Issues encountered
+- The browser automation output for App Router pages includes React Server Components transport text, so verification was done by checking the URL plus the specific visible phrases we needed rather than relying on the raw body dump alone
+- Native browser email validation can block form submission before the server action runs, so the server-side validation check was done with a valid email and an invalid password length
+
+### Notes for next session
+- Start Task 5 by adding the user-scoped todo CRUD server operations on top of the authenticated session and Prisma layer
+- Reuse the existing custom auth pages; the next task should focus on todo logic, not revisit the auth UI unless a regression appears
+
+### Current status
+- 4/8 tasks passing

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <main className="min-h-screen bg-[var(--surface-0)] text-[var(--ink-strong)]">
@@ -12,10 +14,30 @@ export default function Home() {
                 Todo workflows with a real backend, not a throwaway demo.
               </h1>
               <p className="max-w-2xl text-base leading-7 text-[var(--ink-muted)] sm:text-lg">
-                The application shell is in place. Authentication, protected
-                routes, persistence, and the actual dashboard will land in the
-                next tasks.
+                Account creation, credentials sign-in, protected routing, and
+                the first authenticated dashboard route are live. The todo CRUD
+                experience is the next layer on top of that foundation.
               </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                className="rounded-full bg-[var(--ink-strong)] px-5 py-3 text-sm font-semibold text-white transition hover:translate-y-[-1px] hover:shadow-[0_14px_32px_rgba(15,23,42,0.12)]"
+                href="/register"
+              >
+                Create account
+              </Link>
+              <Link
+                className="rounded-full border border-[var(--border-strong)] px-5 py-3 text-sm font-semibold text-[var(--ink-strong)] transition hover:bg-white/70"
+                href="/login"
+              >
+                Sign in
+              </Link>
+              <Link
+                className="rounded-full border border-transparent px-5 py-3 text-sm font-semibold text-[var(--ink-muted)] transition hover:border-[var(--border-soft)] hover:bg-white/40"
+                href="/todos"
+              >
+                Open dashboard
+              </Link>
             </div>
             <div className="flex flex-wrap gap-3 text-sm text-[var(--ink-muted)]">
               <span className="rounded-full border border-[var(--border-soft)] px-4 py-2">
@@ -38,25 +60,24 @@ export default function Home() {
             <div className="relative space-y-5">
               <div className="space-y-2">
                 <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--ink-soft)]">
-                  Task 1 status
+                  Auth foundation
                 </p>
                 <h2 className="font-serif text-3xl tracking-[-0.03em]">
-                  Project baseline is ready for feature work.
+                  Users can now register, sign in, and reach a protected route.
                 </h2>
               </div>
               <ul className="space-y-3 text-sm leading-6 text-[var(--ink-muted)]">
                 <li className="flex gap-3">
                   <span className="mt-1.5 h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
-                  App Router structure committed in this directory.
+                  Registration writes users into SQLite through Prisma.
                 </li>
                 <li className="flex gap-3">
                   <span className="mt-1.5 h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
-                  Lint and production build are part of the verification path.
+                  Credentials auth is backed by server-side validation and hashed passwords.
                 </li>
                 <li className="flex gap-3">
                   <span className="mt-1.5 h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
-                  Test scripts are wired so coverage can be added without
-                  reworking the toolchain.
+                  The protected dashboard route is already session-aware and sign-out capable.
                 </li>
               </ul>
             </div>
