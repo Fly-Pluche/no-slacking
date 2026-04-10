@@ -1,4 +1,4 @@
-# 🐟不摸鱼.skill
+<h1 align="center">🐟不摸鱼.skill</h1>
 
 > _"你们搞大模型的就是码奸——你们已经害死前端兄弟了，还要害死后端兄弟，测试兄弟，运维兄弟，网安兄弟，IC兄弟，最后害死自己害死全人类"_
 
@@ -298,8 +298,7 @@ task-driven-auto-coding/
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=edy/task-driven-auto-coding&type=Date)](https://star-history.com/#edy/task-driven-auto-coding&Date)
-
+[![Star History Chart](https://api.star-history.com/svg?repos=Fly-Pluche/no-slacking&type=Date)](https://star-history.com/#Fly-Pluche/no-slacking&Date)
 ---
 
 [MIT License](LICENSE)

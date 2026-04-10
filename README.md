@@ -1,4 +1,4 @@
-# 🐟no-slacking.skill
+<h1 align="center">🐟no-slacking.skill</h1>
 
 > _"You AI guys are traitors to the codebase — you've already killed frontend, now you're coming for backend, QA, ops, infosec, chip design, and eventually yourselves and all of humanity"_
 
@@ -298,7 +298,7 @@ Contributions are welcome. Please open an issue to discuss significant changes b
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=edy/task-driven-auto-coding&type=Date)](https://star-history.com/#edy/task-driven-auto-coding&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=Fly-Pluche/no-slacking&type=Date)](https://star-history.com/#Fly-Pluche/no-slacking&Date)
 
 ---
 
