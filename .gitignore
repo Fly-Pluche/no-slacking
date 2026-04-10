@@ -1,0 +1,17 @@
+.DS_Store
+.codex/
+.claude/
+
+automation-logs/
+**/automation-logs/
+
+**/node_modules/
+**/.next/
+**/.turbo/
+**/dist/
+**/build/
+**/coverage/
+
+**/.env
+**/.env.local
+**/*.log

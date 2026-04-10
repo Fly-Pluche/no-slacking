@@ -1,0 +1,5 @@
+{
+  "project": "Realtime Workspace Todos",
+  "note": "This is a routing stub. The actual backlog lives in todo_app/task.json.",
+  "canonical_task_file": "todo_app/task.json"
+}

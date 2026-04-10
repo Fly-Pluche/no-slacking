@@ -1,0 +1,4 @@
+interface:
+  display_name: "no-slacking"
+  short_description: "Draft an approval-gated no-slacking harness"
+  default_prompt: "Use $no-slacking to scaffold, repair, or continue the no-slacking coding harness for this repository. Draft architecture.md and task.json, ask for approval, and treat a bare approval reply as permission to start the repo's default post-approval supervisor loop."
