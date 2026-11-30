@@ -142,6 +142,8 @@ you need the design rationale behind those rules.
 
 - Start with a manual proving run before unattended runs
 - When using `automation-loop` mode, prefer small `--max-runs` values first
+- The supervisor requires `jq`, the selected agent CLI on PATH, and
+  `approval.status: "approved"` in the task file.
 - Review logs between batches
 - If multiple runs make no progress, repair the harness before continuing
 - Prefer a scriptable supervisor loop over an oversized single interactive
