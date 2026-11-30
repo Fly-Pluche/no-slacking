@@ -221,6 +221,8 @@ AI 会自动生成：
 
 ### 可选：外层自动化（超长项目）
 
+在生成脚手架的项目根目录执行。请先安装 `jq` 和所选代理的 CLI，并确认任务文件中的 `approval.status` 已设为 `approved`。
+
 ```bash
 ./run-automation.sh \
   --max-runs 10 \
@@ -276,7 +278,7 @@ task-driven-auto-coding/
 
 | 代理 | Skill 位置 | 仓库工作流文件 | 非交互式 CLI |
 |------|-----------|--------------|-------------|
-| Codex | `~/.codex/skills/no-slacking/` | `AGENTS.md` | `codex exec -a never -s workspace-write` |
+| Codex | `~/.codex/skills/no-slacking/` | `AGENTS.md` | `codex -a never exec -s workspace-write` |
 | Claude Code | `~/.claude/skills/no-slacking/` | `CLAUDE.md` | `claude -p --dangerously-skip-permissions` |
 
 > 代理 CLI 更新很快，在生产环境中固定自动化命令前请重新检查本地帮助输出。

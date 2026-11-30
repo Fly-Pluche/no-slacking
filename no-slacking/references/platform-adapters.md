@@ -96,7 +96,7 @@ codex
 Checkpoint pattern:
 
 ```bash
-codex exec -a never -s workspace-write \
+codex -a never exec -s workspace-write \
   "Follow AGENTS.md. If the plan is not approved, draft architecture.md and task.json, ask for approval, then stop. Otherwise complete one task."
 ```
 
@@ -112,7 +112,7 @@ configured initial batch automatically.
 Continuous batch pattern:
 
 ```bash
-codex exec -a never -s workspace-write \
+codex -a never exec -s workspace-write \
   "Follow AGENTS.md in continuous batch mode. Keep going until blocked."
 ```
 

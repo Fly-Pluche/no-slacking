@@ -10,7 +10,7 @@ MODE="symlink"
 FORCE=0
 SKILL_NAME="no-slacking"
 SKILL_DIR_NAME="no-slacking"
-SOURCE_DIR=$(cd "$(dirname "$0")/.." && pwd)
+SOURCE_DIR=$(cd "$(dirname "$0")/.." && pwd -P)
 
 usage() {
     cat <<'EOF'
@@ -39,6 +39,10 @@ install_one() {
             echo "Re-run with --force to replace it." >&2
             return 1
         fi
+        if [[ ! -L $destination && $destination -ef $SOURCE_DIR ]]; then
+            echo "Cannot replace the skill directory running this installer: $destination" >&2
+            return 1
+        fi
         rm -rf "$destination"
     fi
 
@@ -49,10 +53,6 @@ install_one() {
         copy)
             cp -R "$SOURCE_DIR" "$destination"
             ;;
-        *)
-            echo "Unsupported mode: $MODE" >&2
-            return 1
-            ;;
     esac
 
     echo "Installed $SKILL_NAME to $destination"
@@ -60,12 +60,12 @@ install_one() {
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --target)
-            TARGET="$2"
-            shift 2
-            ;;
-        --mode)
-            MODE="$2"
+        --target|--mode)
+            if [[ -z ${2:-} || $2 == --* ]]; then
+                echo "Missing value for $1" >&2
+                exit 1
+            fi
+            if [[ $1 == --target ]]; then TARGET="$2"; else MODE="$2"; fi
             shift 2
             ;;
         --force)
@@ -82,6 +82,11 @@ while [[ $# -gt 0 ]]; do
             ;;
     esac
 done
+
+case "$MODE" in
+    copy|symlink) ;;
+    *) echo "Unsupported mode: $MODE" >&2; exit 1 ;;
+esac
 
 case "$TARGET" in
     codex)

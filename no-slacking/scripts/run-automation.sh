@@ -15,15 +15,15 @@ NC='\033[0m'
 MAX_RUNS=50
 AGENT="auto"
 DELAY=3
-ARCHITECTURE_FILE="architecture.md"
-TASK_FILE="task.json"
-TASKS_PER_RUN=3
+ARCHITECTURE_FILE="${NO_SLACKING_ARCHITECTURE_FILE:-architecture.md}"
+TASK_FILE="${NO_SLACKING_TASK_FILE:-task.json}"
+TASKS_PER_RUN="${NO_SLACKING_TASKS_PER_RUN:-3}"
 MAX_RUNS_EXPLICIT=0
 DELAY_EXPLICIT=0
 TASKS_PER_RUN_EXPLICIT=0
 
 usage() {
-    cat <<'EOF'
+    cat <<EOF
 run-automation.sh — repeatedly launch supervised coding sessions
 
 Usage:
@@ -33,8 +33,8 @@ Options:
   --max-runs N       Maximum number of agent sessions (default: task.json.execution.default_max_runs_after_approval or 50)
   --agent AGENT      claude|codex|auto (default: auto)
   --delay SEC        Seconds to wait between runs (default: task.json.execution.default_delay_seconds or 3)
-  --task-file FILE   Task file to inspect (default: task.json)
-  --tasks-per-run N  Max tasks each session should try to finish (default: task.json.execution.default_tasks_per_run or 3)
+  --task-file FILE   Task file to inspect (default: $TASK_FILE)
+  --tasks-per-run N  Max tasks each session should try to finish (default: task.json.execution.default_tasks_per_run or $TASKS_PER_RUN)
   -h, --help         Show this help message
 EOF
 }
@@ -55,39 +55,16 @@ log() {
     esac
 }
 
-has_structured_tasks() {
-    command -v jq >/dev/null 2>&1 && jq -e '.tasks | type == "array"' "$TASK_FILE" >/dev/null 2>&1
-}
-
 count_total() {
-    if has_structured_tasks; then
-        jq '.tasks | length' "$TASK_FILE"
-    else
-        grep -c '"passes"' "$TASK_FILE" 2>/dev/null || echo "0"
-    fi
+    jq -e '.tasks | arrays | length' "$TASK_FILE"
 }
 
 count_remaining() {
-    if has_structured_tasks; then
-        jq '[.tasks[] | select(.passes != true)] | length' "$TASK_FILE"
-    else
-        grep -c '"passes": false' "$TASK_FILE" 2>/dev/null || echo "0"
-    fi
-}
-
-requires_approval() {
-    has_structured_tasks && jq -e 'has("approval")' "$TASK_FILE" >/dev/null 2>&1
+    jq -e '.tasks | arrays | map(select(.passes != true)) | length' "$TASK_FILE"
 }
 
 has_execution_policy() {
-    has_structured_tasks && jq -e 'has("execution")' "$TASK_FILE" >/dev/null 2>&1
-}
-
-has_approved_plan() {
-    if ! requires_approval; then
-        return 0
-    fi
-    jq -e '.approval.status == "approved"' "$TASK_FILE" >/dev/null 2>&1
+    jq -e 'has("execution")' "$TASK_FILE" >/dev/null
 }
 
 read_execution_number() {
@@ -151,36 +128,25 @@ detect_agent() {
 }
 
 run_claude() {
-    local prompt_file
-    prompt_file=$(mktemp)
-
-    cat > "$prompt_file" <<EOF
+    claude -p \
+        --dangerously-skip-permissions \
+        --allowed-tools "Bash Edit Read Write Glob Grep Task WebSearch WebFetch mcp__playwright__*" <<EOF
 Follow the workflow in CLAUDE.md in continuous batch mode.
 
 - Read $ARCHITECTURE_FILE and $TASK_FILE before making changes
-- Read $TASK_FILE and keep iterating tasks in backlog order
+- This session is already supervised. Do not launch ./run-automation.sh again.
+- Keep iterating tasks in backlog order
 - Finish up to $TASKS_PER_RUN tasks in this session
 - Run init.sh before coding and re-check regressions before each new task
 - Keep one task per commit, but do not stop after the first completed task
 - After each completed task, update the task file and progress log, commit, then continue
 - Stop early if blocked, if regressions fail, or if the backlog is empty
 EOF
-
-    set +e
-    claude -p \
-        --dangerously-skip-permissions \
-        --allowed-tools "Bash Edit Read Write Glob Grep Task WebSearch WebFetch mcp__playwright__*" \
-        < "$prompt_file"
-    local exit_code=$?
-    set -e
-
-    rm -f "$prompt_file"
-    return "$exit_code"
 }
 
 run_codex() {
-    codex exec -a never -s workspace-write \
-        "Follow AGENTS.md in continuous batch mode. Read $ARCHITECTURE_FILE and $TASK_FILE, keep iterating backlog tasks in order, finish up to $TASKS_PER_RUN verified tasks in this session, keep one task per commit, update the task file and progress log after each task, and stop early if blocked, if regressions fail, or if the backlog is empty."
+    codex -a never exec -s workspace-write \
+        "Follow AGENTS.md in continuous batch mode. This session is already supervised. Do not launch ./run-automation.sh again. Read $ARCHITECTURE_FILE and $TASK_FILE, keep iterating backlog tasks in order, finish up to $TASKS_PER_RUN verified tasks in this session, keep one task per commit, update the task file and progress log after each task, and stop early if blocked, if regressions fail, or if the backlog is empty."
 }
 
 run_agent() {
@@ -199,6 +165,14 @@ run_agent() {
 }
 
 while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --max-runs|--agent|--delay|--task-file|--tasks-per-run)
+            if [[ -z ${2:-} || $2 == --* ]]; then
+                echo "Missing value for $1" >&2
+                exit 1
+            fi
+            ;;
+    esac
     case "$1" in
         --max-runs)
             MAX_RUNS="$2"
@@ -240,8 +214,16 @@ if [ ! -f "$TASK_FILE" ]; then
     exit 1
 fi
 
-if ! has_approved_plan; then
-    echo -e "${YELLOW}Warning:${NC} $TASK_FILE is still pending approval." >&2
+if ! command -v jq >/dev/null 2>&1; then
+    echo "Install jq to read $TASK_FILE before running automation." >&2
+    exit 1
+fi
+if ! jq -se 'length == 1 and (.[0].tasks | type == "array")' "$TASK_FILE" >/dev/null; then
+    echo "Expected one JSON object with a tasks array in $TASK_FILE." >&2
+    exit 1
+fi
+if ! jq -e '.approval.status == "approved"' "$TASK_FILE" >/dev/null; then
+    echo -e "${YELLOW}Warning:${NC} $TASK_FILE requires approval.status = approved." >&2
     echo "Review $ARCHITECTURE_FILE and $TASK_FILE with the user before starting unattended automation." >&2
     exit 1
 fi
@@ -253,8 +235,8 @@ case "$TASKS_PER_RUN" in
         echo -e "${RED}Error:${NC} --tasks-per-run must be a positive integer" >&2
         exit 1
         ;;
-    0)
-        echo -e "${RED}Error:${NC} --tasks-per-run must be greater than 0" >&2
+    0*)
+        echo -e "${RED}Error:${NC} --tasks-per-run must be positive with no leading zero" >&2
         exit 1
         ;;
 esac
@@ -264,8 +246,8 @@ case "$MAX_RUNS" in
         echo -e "${RED}Error:${NC} --max-runs must be a positive integer" >&2
         exit 1
         ;;
-    0)
-        echo -e "${RED}Error:${NC} --max-runs must be greater than 0" >&2
+    0*)
+        echo -e "${RED}Error:${NC} --max-runs must be positive with no leading zero" >&2
         exit 1
         ;;
 esac
@@ -284,6 +266,15 @@ if [ "$AGENT" = "auto" ]; then
         echo "Install Claude Code or Codex, or pass --agent explicitly." >&2
         exit 1
     fi
+fi
+
+case "$AGENT" in
+    claude|codex) ;;
+    *) echo "Unsupported agent: $AGENT (expected claude, codex or auto)" >&2; exit 1 ;;
+esac
+if ! command -v "$AGENT" >/dev/null 2>&1; then
+    echo "Required agent CLI not found: $AGENT" >&2
+    exit 1
 fi
 
 TOTAL=$(count_total)
@@ -331,9 +322,15 @@ for ((run = 1; run <= MAX_RUNS; run++)); do
     RUN_START=$(date +%s)
 
     set +e
-    run_agent > >(tee "$RUN_LOG") 2>&1
-    AGENT_EXIT=$?
+    run_agent 2>&1 | tee "$RUN_LOG"
+    run_status=("${PIPESTATUS[@]}")
+    AGENT_EXIT=${run_status[0]}
     set -e
+
+    if [ "${run_status[1]}" -ne 0 ]; then
+        log "ERROR" "Could not write $RUN_LOG"
+        exit 1
+    fi
 
     RUN_END=$(date +%s)
     REMAINING_AFTER=$(count_remaining)
@@ -342,7 +339,8 @@ for ((run = 1; run <= MAX_RUNS; run++)); do
     if [ "$AGENT_EXIT" -eq 0 ]; then
         log "SUCCESS" "Run $run finished in $((RUN_END - RUN_START))s"
     else
-        log "WARNING" "Run $run exited with code $AGENT_EXIT after $((RUN_END - RUN_START))s"
+        log "ERROR" "Run $run exited with code $AGENT_EXIT after $((RUN_END - RUN_START))s"
+        exit "$AGENT_EXIT"
     fi
 
     if [ "$COMPLETED_THIS_RUN" -gt 0 ]; then
@@ -353,7 +351,7 @@ for ((run = 1; run <= MAX_RUNS; run++)); do
 
     log "INFO" "Progress: $((TOTAL - REMAINING_AFTER))/$TOTAL passing"
 
-    if [ "$COMPLETED_THIS_RUN" -eq 0 ]; then
+    if [ "$COMPLETED_THIS_RUN" -le 0 ]; then
         log "WARNING" "Stopping because the batch made no progress"
         exit 1
     fi

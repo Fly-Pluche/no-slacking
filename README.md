@@ -221,6 +221,8 @@ The AI automatically generates:
 
 ### Optional: Outer Loop Automation (Long Projects)
 
+Run this from the scaffolded project root with `jq` and the selected agent CLI on your PATH. The supervisor requires `approval.status` to be `approved` in the task file.
+
 ```bash
 ./run-automation.sh \
   --max-runs 10 \
@@ -276,7 +278,7 @@ task-driven-auto-coding/
 
 | Agent | Skill Location | Repo Workflow File | Non-interactive CLI |
 |-------|---------------|-------------------|-------------------|
-| Codex | `~/.codex/skills/no-slacking/` | `AGENTS.md` | `codex exec -a never -s workspace-write` |
+| Codex | `~/.codex/skills/no-slacking/` | `AGENTS.md` | `codex -a never exec -s workspace-write` |
 | Claude Code | `~/.claude/skills/no-slacking/` | `CLAUDE.md` | `claude -p --dangerously-skip-permissions` |
 
 > Agent CLIs evolve quickly. Re-check local help output before pinning automation commands in production.
